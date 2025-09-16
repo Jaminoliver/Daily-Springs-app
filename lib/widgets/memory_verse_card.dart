@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/memory_verse.dart';
+import '../services/share_service.dart';
 
 class MemoryVerseCard extends StatelessWidget {
   final MemoryVerse memoryVerse;
@@ -144,16 +145,16 @@ class MemoryVerseCard extends StatelessWidget {
     );
   }
 
-  void _shareVerse(BuildContext context) {
-    final text =
-        '"${memoryVerse.verseText}" - ${memoryVerse.scriptureReference}';
-    // TODO: Implement share functionality
-    // You can use the share_plus package for this
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Share functionality coming soon'),
-        duration: Duration(seconds: 2),
-      ),
-    );
+  Future<void> _shareVerse(BuildContext context) async {
+    try {
+      await ShareService.shareMemoryVerse(memoryVerse);
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Unable to share verse'),
+          duration: Duration(seconds: 2),
+        ),
+      );
+    }
   }
 }
